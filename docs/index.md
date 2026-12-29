@@ -1,13 +1,15 @@
 # PIPS & MULT
 
-A zero-dependency tabletop multiplier dice game built with vanilla HTML, CSS, JavaScript, and the Web Audio API. Roll up to **8 dice** across **13 distinct dice types** (`d4`–`d20`), lock your favorites between rerolls, and stack per-die multipliers with hand combos and passive charms.
+A zero-dependency tabletop multiplier dice game built with vanilla HTML, CSS,
+JavaScript, and the Web Audio API. Roll up to **8 dice** across **13 distinct
+dice types** (`d4`–`d20`), lock your favorites between rerolls, and stack
+per-die multipliers with hand combos and passive charms.
 
 ## Quick Start
 
 No build step or package manager required.
 
-**Option 1 — Open directly**
-Open `index.html` in any modern browser.
+**Option 1 — Open directly** Open `index.html` in any modern browser.
 
 **Option 2 — Serve locally**
 ```bash
@@ -17,8 +19,14 @@ Then visit `http://localhost:8765`.
 
 ## Game Modes
 
-- **Campaign (6 Rounds + Endless):** Start with 5 mixed dice (`2× Ivory Standard`, `1× Ruby Boost`, `1× Amethyst D4`, `1× Brass Twin`), 3 hands per round, 2 rerolls per hand, and 4 Coins. Beat each round's target to visit the shop, buy new dice, expand your tray up to 8 slots, and collect charms. Clearing Round 6 unlocks **Endless Mode**.
-- **Sandbox Tray:** Experiment freely with unlimited rerolls and a custom tray builder to mix up to 8 of any of the 13 dice types while tracking your best hand score.
+- **Campaign (6 Rounds + Endless):** Start with 5 mixed dice
+  (`2× Ivory Standard`, `1× Ruby Boost`, `1× Amethyst D4`, `1× Brass Twin`), 3
+  hands per round, 2 rerolls per hand, and 4 Coins. Beat each round's target to
+  visit the shop, buy new dice, expand your tray up to 8 slots, and collect
+  charms. Clearing Round 6 unlocks **Endless Mode**.
+- **Sandbox Tray:** Experiment freely with unlimited rerolls and a custom tray
+  builder to mix up to 8 of any of the 13 dice types while tracking your best
+  hand score.
 
 ## Controls
 
@@ -31,7 +39,8 @@ Then visit `http://localhost:8765`.
 | Close open modal | `✕` button | `Escape` |
 | Quick helpers | **Unlock All** / **Hold Best** | — |
 
-Hover any die on the tray (or any active charm badge) to inspect its exact rules and live contribution.
+Hover any die on the tray (or any active charm badge) to inspect its exact rules
+and live contribution.
 
 ## Scoring Formula
 
@@ -89,16 +98,21 @@ Suppose your tray contains:
 | Five+ of a Kind | 5+ matching dice | `+120` | `×5.0` |
 | **All Odd / All Even** | Stacks when 4+ non-wild dice share parity | `+0` | `+0.5×` |
 
-> **Opal Wild** dice count as any number to complete sets, Full Houses, and straights.
+> **Opal Wild** dice count as any number to complete sets, Full Houses, and
+> straights.
 
 ## Table Charms & Shop Upgrades
 
-Between rounds you earn `5 + round` base Coins, `+2` per unused hand, plus any bonus from **Mint Press** or **Gold Crown** rolls.
+Between rounds you earn `5 + round` base Coins, `+2` per unused hand, plus any
+bonus from **Mint Press** or **Gold Crown** rolls.
 
 ### Shop Upgrades
-- **Extra Die Slot** (`7` / `10` / `13` Coins): Expands your tray from 5 up to 8 dice (includes a bonus Ivory die).
-- **Polish Kit** (`5` Coins): Permanently adds `+0.5×` multiplier to a chosen die.
-- **Weighted Pips** (`5` Coins): Permanently adds `+2` flat value to every roll of a chosen die.
+- **Extra Die Slot** (`7` / `10` / `13` Coins): Expands your tray from 5 up to 8
+  dice (includes a bonus Ivory die).
+- **Polish Kit** (`5` Coins): Permanently adds `+0.5×` multiplier to a chosen
+  die.
+- **Weighted Pips** (`5` Coins): Permanently adds `+2` flat value to every roll
+  of a chosen die.
 - **Restock Shop** (`2` Coins): Refreshes dice and charm offerings.
 
 ### Passive Charms (10)
