@@ -3,7 +3,7 @@
  */
 
 (function (global) {
-  'use strict';
+  "use strict";
 
   class SoundEngine {
     constructor() {
@@ -18,8 +18,8 @@
         if (!AudioCtx) return null;
         this.ctx = new AudioCtx();
       }
-      if (this.ctx.state === 'suspended') {
-        this.ctx.resume().catch(() => {});
+      if (this.ctx.state === "suspended") {
+        this.ctx.resume().catch(() => { });
       }
       return this.ctx;
     }
@@ -36,14 +36,19 @@
       const clacks = Math.min(12, 4 + count);
       for (let i = 0; i < clacks; i++) {
         const t = now + i * 0.048 + Math.random() * 0.025;
-        this._clack(ctx, t, 280 + Math.random() * 340, 0.08 * (1 - i / (clacks + 4)));
+        this._clack(
+          ctx,
+          t,
+          280 + Math.random() * 340,
+          0.08 * (1 - i / (clacks + 4)),
+        );
       }
     }
 
     _clack(ctx, time, freq, vol) {
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
-      osc.type = 'triangle';
+      osc.type = "triangle";
       osc.frequency.setValueAtTime(freq, time);
       osc.frequency.exponentialRampToValueAtTime(freq * 0.42, time + 0.045);
 
@@ -63,9 +68,12 @@
       const now = ctx.currentTime;
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
-      osc.type = 'sine';
+      osc.type = "sine";
       osc.frequency.setValueAtTime(locked ? 620 : 390, now);
-      osc.frequency.exponentialRampToValueAtTime(locked ? 860 : 280, now + 0.065);
+      osc.frequency.exponentialRampToValueAtTime(
+        locked ? 860 : 280,
+        now + 0.065,
+      );
 
       gain.gain.setValueAtTime(0.07, now);
       gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.075);
@@ -79,14 +87,20 @@
       const ctx = this.ensure();
       if (!ctx) return;
       const now = ctx.currentTime;
-      const pentatonic = [261.6, 293.7, 329.6, 392.0, 440.0, 523.3, 587.3, 659.3, 784.0];
-      const baseFreq = pentatonic[stepIndex % pentatonic.length] * (isCrit ? 1.5 : 1);
+      const pentatonic = [
+        261.6, 293.7, 329.6, 392.0, 440.0, 523.3, 587.3, 659.3, 784.0,
+      ];
+      const baseFreq =
+        pentatonic[stepIndex % pentatonic.length] * (isCrit ? 1.5 : 1);
 
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
-      osc.type = isCrit ? 'triangle' : 'sine';
+      osc.type = isCrit ? "triangle" : "sine";
       osc.frequency.setValueAtTime(baseFreq, now);
-      osc.frequency.exponentialRampToValueAtTime(baseFreq * (isCrit ? 1.04 : 1.0), now + 0.14);
+      osc.frequency.exponentialRampToValueAtTime(
+        baseFreq * (isCrit ? 1.04 : 1.0),
+        now + 0.14,
+      );
 
       gain.gain.setValueAtTime(0.001, now);
       gain.gain.linearRampToValueAtTime(isCrit ? 0.15 : 0.1, now + 0.01);
@@ -106,7 +120,7 @@
       freqs.forEach((f, idx) => {
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
-        osc.type = idx === freqs.length - 1 ? 'triangle' : 'sine';
+        osc.type = idx === freqs.length - 1 ? "triangle" : "sine";
         const t = now + idx * 0.045;
         osc.frequency.setValueAtTime(f, t);
         gain.gain.setValueAtTime(0.001, t);
@@ -127,7 +141,7 @@
         const t = now + i * 0.055;
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
-        osc.type = 'sine';
+        osc.type = "sine";
         osc.frequency.setValueAtTime(f, t);
         gain.gain.setValueAtTime(0.08, t);
         gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
@@ -144,7 +158,7 @@
       const now = ctx.currentTime;
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
-      osc.type = 'sawtooth';
+      osc.type = "sawtooth";
       osc.frequency.setValueAtTime(190, now);
       osc.frequency.exponentialRampToValueAtTime(95, now + 0.35);
       gain.gain.setValueAtTime(0.06, now);
