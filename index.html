@@ -1,362 +1,435 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PIPS &amp; MULT — Multiplier Dice Game</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <div class="app-shell">
-      <!-- Top HUD -->
-      <header class="hud-bar">
-        <div class="hud-brand">
-          <span class="brand-mark">◈</span>
-          <span class="brand-title">PIPS &amp; MULT</span>
-          <span id="mode-badge" class="mode-badge">Campaign</span>
-        </div>
-
-        <div id="campaign-hud" class="hud-metrics">
-          <div class="metric-pill metric-round">
-            <span class="metric-label">ROUND</span>
-            <span id="hud-round" class="metric-val">1</span>
-          </div>
-
-          <div class="target-meter">
-            <div class="target-top">
-              <span class="metric-label">SCORE</span>
-              <span class="target-numbers">
-                <strong id="hud-score">0</strong>
-                <span class="target-sep">/</span>
-                <span id="hud-target">150</span>
-              </span>
-            </div>
-            <div class="progress-track">
-              <div
-                id="target-progress"
-                class="progress-fill"
-                style="width: 0%"
-              ></div>
-            </div>
-          </div>
-
-          <div class="metric-pill">
-            <span class="metric-label">HANDS</span>
-            <span id="hud-hands" class="metric-val">3</span>
-          </div>
-          <div class="metric-pill">
-            <span class="metric-label">REROLLS</span>
-            <span id="hud-rerolls" class="metric-val">2</span>
-          </div>
-          <div class="metric-pill metric-coins">
-            <span class="metric-label">COINS</span>
-            <span id="hud-coins" class="metric-val">4</span>
-          </div>
-        </div>
-
-        <div id="sandbox-hud" class="hud-metrics hidden">
-          <div class="metric-pill">
-            <span class="metric-label">BEST HAND</span>
-            <span id="sandbox-best" class="metric-val">0</span>
-          </div>
-          <div class="metric-pill">
-            <span class="metric-label">LAST SCORE</span>
-            <span id="sandbox-last" class="metric-val">0</span>
-          </div>
-          <button id="btn-edit-tray" class="btn btn-chip">
-            Customize Tray
-          </button>
-        </div>
-
-        <div class="hud-actions">
-          <button id="btn-codex" class="icon-btn" title="Dice Codex (C)">
-            Codex
-          </button>
-          <button id="btn-sound" class="icon-btn" title="Toggle Sound">
-            🔊
-          </button>
-          <button id="btn-menu" class="icon-btn" title="Main Menu">Menu</button>
-        </div>
-      </header>
-
-      <!-- Main Tabletop -->
-      <main class="tabletop">
-        <div class="table-rail">
-          <div class="felt-surface">
-            <div class="felt-grain"></div>
-
-            <!-- Active Charms Bar -->
-            <div
-              id="charms-strip"
-              class="charms-strip"
-              aria-label="Active Charms"
-            ></div>
-
-            <!-- Live Equation Stage -->
-            <section class="formula-stage" aria-live="polite">
-              <div class="combo-banner">
-                <span id="combo-name" class="combo-name">Roll to begin</span>
-                <span id="combo-tags" class="combo-tags"></span>
-              </div>
-
-              <div class="equation-row">
-                <div class="eq-chip eq-base" id="eq-base-chip">
-                  <span class="eq-label">BASE PIPS</span>
-                  <span id="eq-base" class="eq-value">0</span>
-                  <span id="eq-bonus-sub" class="eq-sub">dice + combo</span>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>PIPS &amp; MULT — Multiplier Dice Game</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="styles.css" />
+    </head>
+    <body>
+        <div class="app-shell">
+            <!-- Top HUD -->
+            <header class="hud-bar">
+                <div class="hud-brand">
+                    <span class="brand-mark">◈</span>
+                    <span class="brand-title">PIPS &amp; MULT</span>
+                    <span id="mode-badge" class="mode-badge">Campaign</span>
                 </div>
 
-                <span class="eq-op">×</span>
+                <div id="campaign-hud" class="hud-metrics">
+                    <div class="metric-pill metric-round">
+                        <span class="metric-label">ROUND</span>
+                        <span id="hud-round" class="metric-val">1</span>
+                    </div>
 
-                <div class="eq-chip eq-mult" id="eq-mult-chip">
-                  <span class="eq-label">MULT</span>
-                  <span id="eq-mult" class="eq-value">×1</span>
-                  <span id="eq-mult-sub" class="eq-sub"
-                    >combo &amp; charms</span
-                  >
+                    <div class="target-meter">
+                        <div class="target-top">
+                            <span class="metric-label">SCORE</span>
+                            <span class="target-numbers">
+                                <strong id="hud-score">0</strong>
+                                <span class="target-sep">/</span>
+                                <span id="hud-target">150</span>
+                            </span>
+                        </div>
+                        <div class="progress-track">
+                            <div
+                                id="target-progress"
+                                class="progress-fill"
+                                style="width: 0%"
+                            ></div>
+                        </div>
+                    </div>
+
+                    <div class="metric-pill">
+                        <span class="metric-label">HANDS</span>
+                        <span id="hud-hands" class="metric-val">3</span>
+                    </div>
+                    <div class="metric-pill">
+                        <span class="metric-label">REROLLS</span>
+                        <span id="hud-rerolls" class="metric-val">2</span>
+                    </div>
+                    <div class="metric-pill metric-coins">
+                        <span class="metric-label">COINS</span>
+                        <span id="hud-coins" class="metric-val">4</span>
+                    </div>
                 </div>
 
-                <span class="eq-op">=</span>
-
-                <div class="eq-chip eq-total" id="eq-total-chip">
-                  <span class="eq-label">HAND SCORE</span>
-                  <span id="eq-total" class="eq-value">0</span>
-                  <span id="eq-total-sub" class="eq-sub">live preview</span>
+                <div id="sandbox-hud" class="hud-metrics hidden">
+                    <div class="metric-pill">
+                        <span class="metric-label">BEST HAND</span>
+                        <span id="sandbox-best" class="metric-val">0</span>
+                    </div>
+                    <div class="metric-pill">
+                        <span class="metric-label">LAST SCORE</span>
+                        <span id="sandbox-last" class="metric-val">0</span>
+                    </div>
+                    <button id="btn-edit-tray" class="btn btn-chip">
+                        Customize Tray
+                    </button>
                 </div>
-              </div>
-            </section>
 
-            <!-- Dice Tray -->
-            <section class="tray-zone">
-              <div
-                id="dice-tray"
-                class="dice-tray"
-                role="group"
-                aria-label="Dice Tray"
-              ></div>
-              <div
-                id="floating-layer"
-                class="floating-layer"
-                aria-hidden="true"
-              ></div>
-              <div id="tray-hint" class="tray-hint">
-                Click any die to lock it before rerolling · Space to roll · 1–8
-                to lock
-              </div>
-            </section>
-
-            <!-- Bottom Controls -->
-            <footer class="control-dock">
-              <div class="dock-left">
-                <button id="btn-unlock-all" class="btn btn-ghost">
-                  Unlock All
-                </button>
-                <button id="btn-lock-matches" class="btn btn-ghost">
-                  Hold Best
-                </button>
-              </div>
-
-              <div class="dock-center">
-                <button id="btn-reroll" class="btn btn-secondary">
-                  <span>Reroll</span>
-                  <span id="reroll-count-pill" class="btn-pill">2</span>
-                </button>
-                <button id="btn-score" class="btn btn-primary">
-                  <span>Score Hand</span>
-                  <span id="score-preview-pill" class="btn-pill">0</span>
-                </button>
-              </div>
-
-              <div class="dock-right">
-                <div class="slot-indicator">
-                  <span id="tray-count">5</span>/<span id="tray-max">5</span>
-                  dice
+                <div class="hud-actions">
+                    <button
+                        id="btn-codex"
+                        class="icon-btn"
+                        title="Dice Codex (C)"
+                    >
+                        Codex
+                    </button>
+                    <button
+                        id="btn-sound"
+                        class="icon-btn"
+                        title="Toggle Sound"
+                    >
+                        🔊
+                    </button>
+                    <button id="btn-menu" class="icon-btn" title="Main Menu">
+                        Menu
+                    </button>
                 </div>
-              </div>
-            </footer>
-          </div>
+            </header>
+
+            <!-- Main Tabletop -->
+            <main class="tabletop">
+                <div class="table-rail">
+                    <div class="felt-surface">
+                        <div class="felt-grain"></div>
+
+                        <!-- Active Charms Bar -->
+                        <div
+                            id="charms-strip"
+                            class="charms-strip"
+                            aria-label="Active Charms"
+                        ></div>
+
+                        <!-- Live Equation Stage -->
+                        <section class="formula-stage" aria-live="polite">
+                            <div class="combo-banner">
+                                <span id="combo-name" class="combo-name"
+                                    >Roll to begin</span
+                                >
+                                <span id="combo-tags" class="combo-tags"></span>
+                            </div>
+
+                            <div class="equation-row">
+                                <div class="eq-chip eq-base" id="eq-base-chip">
+                                    <span class="eq-label">BASE PIPS</span>
+                                    <span id="eq-base" class="eq-value">0</span>
+                                    <span id="eq-bonus-sub" class="eq-sub"
+                                        >dice + combo</span
+                                    >
+                                </div>
+
+                                <span class="eq-op">×</span>
+
+                                <div class="eq-chip eq-mult" id="eq-mult-chip">
+                                    <span class="eq-label">MULT</span>
+                                    <span id="eq-mult" class="eq-value"
+                                        >×1</span
+                                    >
+                                    <span id="eq-mult-sub" class="eq-sub"
+                                        >combo &amp; charms</span
+                                    >
+                                </div>
+
+                                <span class="eq-op">=</span>
+
+                                <div
+                                    class="eq-chip eq-total"
+                                    id="eq-total-chip"
+                                >
+                                    <span class="eq-label">HAND SCORE</span>
+                                    <span id="eq-total" class="eq-value"
+                                        >0</span
+                                    >
+                                    <span id="eq-total-sub" class="eq-sub"
+                                        >live preview</span
+                                    >
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Dice Tray -->
+                        <section class="tray-zone">
+                            <div
+                                id="dice-tray"
+                                class="dice-tray"
+                                role="group"
+                                aria-label="Dice Tray"
+                            ></div>
+                            <div
+                                id="floating-layer"
+                                class="floating-layer"
+                                aria-hidden="true"
+                            ></div>
+                            <div id="tray-hint" class="tray-hint">
+                                Click any die to lock it before rerolling ·
+                                Space to roll · 1–8 to lock
+                            </div>
+                        </section>
+
+                        <!-- Bottom Controls -->
+                        <footer class="control-dock">
+                            <div class="dock-left">
+                                <button
+                                    id="btn-unlock-all"
+                                    class="btn btn-ghost"
+                                >
+                                    Unlock All
+                                </button>
+                                <button
+                                    id="btn-lock-matches"
+                                    class="btn btn-ghost"
+                                >
+                                    Hold Best
+                                </button>
+                            </div>
+
+                            <div class="dock-center">
+                                <button
+                                    id="btn-reroll"
+                                    class="btn btn-secondary"
+                                >
+                                    <span>Reroll</span>
+                                    <span
+                                        id="reroll-count-pill"
+                                        class="btn-pill"
+                                        >2</span
+                                    >
+                                </button>
+                                <button id="btn-score" class="btn btn-primary">
+                                    <span>Score Hand</span>
+                                    <span
+                                        id="score-preview-pill"
+                                        class="btn-pill"
+                                        >0</span
+                                    >
+                                </button>
+                            </div>
+
+                            <div class="dock-right">
+                                <div class="slot-indicator">
+                                    <span id="tray-count">5</span>/<span
+                                        id="tray-max"
+                                        >5</span
+                                    >
+                                    dice
+                                </div>
+                            </div>
+                        </footer>
+                    </div>
+                </div>
+            </main>
         </div>
-      </main>
-    </div>
 
-    <!-- Die Inspector Popover -->
-    <div id="die-tooltip" class="die-tooltip hidden" role="tooltip"></div>
+        <!-- Die Inspector Popover -->
+        <div id="die-tooltip" class="die-tooltip hidden" role="tooltip"></div>
 
-    <!-- Title / Start Overlay -->
-    <div id="overlay-start" class="modal-backdrop">
-      <div class="modal-card start-card">
-        <div class="start-eyebrow">TABLETOP MULTIPLIER ROGUELITE</div>
-        <h1 class="start-title">PIPS &amp; MULT</h1>
-        <p class="start-tagline">
-          Roll 13 distinct dice — from steady <strong>Ivory d6</strong> to risky
-          <strong>Obsidian</strong>, <strong>Opal Wild</strong>, and critical
-          <strong>Solar d20</strong>. Stack die multipliers with hand combos and
-          charms.
-        </p>
+        <!-- Title / Start Overlay -->
+        <div id="overlay-start" class="modal-backdrop">
+            <div class="modal-card start-card">
+                <div class="start-eyebrow">TABLETOP MULTIPLIER ROGUELITE</div>
+                <h1 class="start-title">PIPS &amp; MULT</h1>
+                <p class="start-tagline">
+                    Roll 13 distinct dice — from steady
+                    <strong>Ivory d6</strong> to risky
+                    <strong>Obsidian</strong>, <strong>Opal Wild</strong>, and
+                    critical <strong>Solar d20</strong>. Stack die multipliers
+                    with hand combos and charms.
+                </p>
 
-        <div class="start-showcase" id="start-showcase"></div>
+                <div class="start-showcase" id="start-showcase"></div>
 
-        <div class="start-actions">
-          <button id="btn-start-campaign" class="btn btn-primary btn-lg">
-            Play Campaign
-          </button>
-          <button id="btn-start-sandbox" class="btn btn-secondary btn-lg">
-            Sandbox Tray
-          </button>
-        </div>
-        <div class="start-foot">
-          <span id="best-score-label">Best Campaign Score: 0</span>
-          <span class="dot-sep">·</span>
-          <button id="btn-start-codex" class="link-btn">
-            Browse All 13 Dice
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Shop Modal -->
-    <div id="overlay-shop" class="modal-backdrop hidden">
-      <div class="modal-card shop-card">
-        <div class="modal-header">
-          <div>
-            <div class="modal-eyebrow" id="shop-eyebrow">ROUND 1 CLEARED!</div>
-            <h2 class="modal-title">Dice &amp; Charm Shop</h2>
-          </div>
-          <div class="shop-wallet">
-            <span>🪙</span>
-            <strong id="shop-coins">0</strong>
-          </div>
-        </div>
-
-        <div class="shop-reward-bar" id="shop-reward-bar"></div>
-
-        <div class="shop-sections">
-          <section class="shop-section">
-            <div class="section-head">
-              <h3>Special Dice</h3>
-              <span class="section-sub"
-                >Click a die to buy &amp; add (or swap when tray is full)</span
-              >
+                <div class="start-actions">
+                    <button
+                        id="btn-start-campaign"
+                        class="btn btn-primary btn-lg"
+                    >
+                        Play Campaign
+                    </button>
+                    <button
+                        id="btn-start-sandbox"
+                        class="btn btn-secondary btn-lg"
+                    >
+                        Sandbox Tray
+                    </button>
+                </div>
+                <div class="start-foot">
+                    <span id="best-score-label">Best Campaign Score: 0</span>
+                    <span class="dot-sep">·</span>
+                    <button id="btn-start-codex" class="link-btn">
+                        Browse All 13 Dice
+                    </button>
+                </div>
             </div>
-            <div id="shop-dice-grid" class="shop-grid"></div>
-          </section>
+        </div>
 
-          <section class="shop-section">
-            <div class="section-head">
-              <h3>Charms &amp; Upgrades</h3>
-              <span class="section-sub"
-                >Permanent table multipliers and die boosts</span
-              >
+        <!-- Shop Modal -->
+        <div id="overlay-shop" class="modal-backdrop hidden">
+            <div class="modal-card shop-card">
+                <div class="modal-header">
+                    <div>
+                        <div class="modal-eyebrow" id="shop-eyebrow">
+                            ROUND 1 CLEARED!
+                        </div>
+                        <h2 class="modal-title">Dice &amp; Charm Shop</h2>
+                    </div>
+                    <div class="shop-wallet">
+                        <span>🪙</span>
+                        <strong id="shop-coins">0</strong>
+                    </div>
+                </div>
+
+                <div class="shop-reward-bar" id="shop-reward-bar"></div>
+
+                <div class="shop-sections">
+                    <section class="shop-section">
+                        <div class="section-head">
+                            <h3>Special Dice</h3>
+                            <span class="section-sub"
+                                >Click a die to buy &amp; add (or swap when tray
+                                is full)</span
+                            >
+                        </div>
+                        <div id="shop-dice-grid" class="shop-grid"></div>
+                    </section>
+
+                    <section class="shop-section">
+                        <div class="section-head">
+                            <h3>Charms &amp; Upgrades</h3>
+                            <span class="section-sub"
+                                >Permanent table multipliers and die
+                                boosts</span
+                            >
+                        </div>
+                        <div
+                            id="shop-items-grid"
+                            class="shop-grid shop-grid-compact"
+                        ></div>
+                    </section>
+                </div>
+
+                <!-- Inline swap/upgrade tray picker -->
+                <div id="shop-tray-picker" class="shop-picker hidden">
+                    <div class="picker-head">
+                        <span id="picker-prompt"
+                            >Choose a die in your tray to replace:</span
+                        >
+                        <button id="picker-cancel" class="btn btn-ghost btn-sm">
+                            Cancel
+                        </button>
+                    </div>
+                    <div id="picker-dice-row" class="picker-dice-row"></div>
+                </div>
+
+                <div class="modal-footer">
+                    <button id="btn-shop-reroll" class="btn btn-secondary">
+                        Restock Shop (2 🪙)
+                    </button>
+                    <button id="btn-next-round" class="btn btn-primary btn-lg">
+                        Start Next Round →
+                    </button>
+                </div>
             </div>
-            <div id="shop-items-grid" class="shop-grid shop-grid-compact"></div>
-          </section>
         </div>
 
-        <!-- Inline swap/upgrade tray picker -->
-        <div id="shop-tray-picker" class="shop-picker hidden">
-          <div class="picker-head">
-            <span id="picker-prompt"
-              >Choose a die in your tray to replace:</span
-            >
-            <button id="picker-cancel" class="btn btn-ghost btn-sm">
-              Cancel
-            </button>
-          </div>
-          <div id="picker-dice-row" class="picker-dice-row"></div>
+        <!-- Dice Codex Modal -->
+        <div id="overlay-codex" class="modal-backdrop hidden">
+            <div class="modal-card codex-card">
+                <div class="modal-header">
+                    <div>
+                        <div class="modal-eyebrow">REFERENCE GUIDE</div>
+                        <h2 class="modal-title">Dice Codex &amp; Combos</h2>
+                    </div>
+                    <button id="btn-close-codex" class="icon-btn">✕</button>
+                </div>
+
+                <div class="codex-tabs">
+                    <button class="tab-btn active" data-tab="dice">
+                        13 Dice Types
+                    </button>
+                    <button class="tab-btn" data-tab="combos">
+                        Hand Combos
+                    </button>
+                    <button class="tab-btn" data-tab="charms">
+                        Table Charms
+                    </button>
+                </div>
+
+                <div id="codex-body" class="codex-body"></div>
+            </div>
         </div>
 
-        <div class="modal-footer">
-          <button id="btn-shop-reroll" class="btn btn-secondary">
-            Restock Shop (2 🪙)
-          </button>
-          <button id="btn-next-round" class="btn btn-primary btn-lg">
-            Start Next Round →
-          </button>
-        </div>
-      </div>
-    </div>
+        <!-- Sandbox Tray Customizer Modal -->
+        <div id="overlay-sandbox" class="modal-backdrop hidden">
+            <div class="modal-card sandbox-card">
+                <div class="modal-header">
+                    <div>
+                        <div class="modal-eyebrow">FREE PLAY</div>
+                        <h2 class="modal-title">
+                            Build Your Tray (Up to 8 Dice)
+                        </h2>
+                    </div>
+                    <button id="btn-close-sandbox" class="icon-btn">✕</button>
+                </div>
 
-    <!-- Dice Codex Modal -->
-    <div id="overlay-codex" class="modal-backdrop hidden">
-      <div class="modal-card codex-card">
-        <div class="modal-header">
-          <div>
-            <div class="modal-eyebrow">REFERENCE GUIDE</div>
-            <h2 class="modal-title">Dice Codex &amp; Combos</h2>
-          </div>
-          <button id="btn-close-codex" class="icon-btn">✕</button>
-        </div>
+                <div class="sandbox-current">
+                    <div class="section-head">
+                        <h3>Active Tray (<span id="sb-count">5</span>/8)</h3>
+                        <button id="sb-clear" class="link-btn">
+                            Reset to Mix
+                        </button>
+                    </div>
+                    <div id="sb-tray-list" class="sb-tray-list"></div>
+                </div>
 
-        <div class="codex-tabs">
-          <button class="tab-btn active" data-tab="dice">13 Dice Types</button>
-          <button class="tab-btn" data-tab="combos">Hand Combos</button>
-          <button class="tab-btn" data-tab="charms">Table Charms</button>
-        </div>
+                <div class="sandbox-palette">
+                    <div class="section-head">
+                        <h3>Click Any Die to Add It</h3>
+                    </div>
+                    <div id="sb-palette-grid" class="sb-palette-grid"></div>
+                </div>
 
-        <div id="codex-body" class="codex-body"></div>
-      </div>
-    </div>
-
-    <!-- Sandbox Tray Customizer Modal -->
-    <div id="overlay-sandbox" class="modal-backdrop hidden">
-      <div class="modal-card sandbox-card">
-        <div class="modal-header">
-          <div>
-            <div class="modal-eyebrow">FREE PLAY</div>
-            <h2 class="modal-title">Build Your Tray (Up to 8 Dice)</h2>
-          </div>
-          <button id="btn-close-sandbox" class="icon-btn">✕</button>
+                <div class="modal-footer">
+                    <button
+                        id="btn-apply-sandbox"
+                        class="btn btn-primary btn-lg"
+                    >
+                        Roll This Tray
+                    </button>
+                </div>
+            </div>
         </div>
 
-        <div class="sandbox-current">
-          <div class="section-head">
-            <h3>Active Tray (<span id="sb-count">5</span>/8)</h3>
-            <button id="sb-clear" class="link-btn">Reset to Mix</button>
-          </div>
-          <div id="sb-tray-list" class="sb-tray-list"></div>
+        <!-- Round Over / Victory / Game Over Modal -->
+        <div id="overlay-end" class="modal-backdrop hidden">
+            <div class="modal-card end-card">
+                <div id="end-eyebrow" class="modal-eyebrow">GAME OVER</div>
+                <h2 id="end-title" class="modal-title">Out of Hands</h2>
+                <p id="end-subtitle" class="end-subtitle"></p>
+                <div id="end-stats" class="end-stats"></div>
+                <div class="modal-footer end-actions">
+                    <button
+                        id="btn-end-endless"
+                        class="btn btn-secondary btn-lg hidden"
+                    >
+                        Continue Endless
+                    </button>
+                    <button id="btn-end-restart" class="btn btn-primary btn-lg">
+                        Play Again
+                    </button>
+                </div>
+            </div>
         </div>
 
-        <div class="sandbox-palette">
-          <div class="section-head">
-            <h3>Click Any Die to Add It</h3>
-          </div>
-          <div id="sb-palette-grid" class="sb-palette-grid"></div>
-        </div>
-
-        <div class="modal-footer">
-          <button id="btn-apply-sandbox" class="btn btn-primary btn-lg">
-            Roll This Tray
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Round Over / Victory / Game Over Modal -->
-    <div id="overlay-end" class="modal-backdrop hidden">
-      <div class="modal-card end-card">
-        <div id="end-eyebrow" class="modal-eyebrow">GAME OVER</div>
-        <h2 id="end-title" class="modal-title">Out of Hands</h2>
-        <p id="end-subtitle" class="end-subtitle"></p>
-        <div id="end-stats" class="end-stats"></div>
-        <div class="modal-footer end-actions">
-          <button id="btn-end-endless" class="btn btn-secondary btn-lg hidden">
-            Continue Endless
-          </button>
-          <button id="btn-end-restart" class="btn btn-primary btn-lg">
-            Play Again
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <script src="dice-data.js"></script>
-    <script src="audio.js"></script>
-    <script src="game.js"></script>
-  </body>
+        <script src="dice-data.js"></script>
+        <script src="audio.js"></script>
+        <script src="game.js"></script>
+    </body>
 </html>
