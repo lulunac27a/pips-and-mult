@@ -1,0 +1,1094 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Pips and Mult</title>
+      
+    
+    
+      <link rel="stylesheet" href="assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL(".",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#pips-mult" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="." title="Pips and Mult" class="md-header__button md-logo" aria-label="Pips and Mult" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Pips and Mult
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              PIPS &amp; MULT
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/lulunac27a/pips-and-mult" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="." title="Pips and Mult" class="md-nav__button md-logo" aria-label="Pips and Mult" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Pips and Mult
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/lulunac27a/pips-and-mult" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PIPS &amp; MULT
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="." class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PIPS &amp; MULT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#quick-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick Start
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#game-modes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Game Modes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#controls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Controls
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scoring-formula" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scoring Formula
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Scoring Formula">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#example-hand" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example Hand
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dice-catalog-13-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dice Catalog (13 Types)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hand-combos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hand Combos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#table-charms-shop-upgrades" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Table Charms &amp; Shop Upgrades
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Table Charms &amp; Shop Upgrades">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#shop-upgrades" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shop Upgrades
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#passive-charms-10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Passive Charms (10)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#round-targets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Round Targets
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#project-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Project Structure
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#quick-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick Start
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#game-modes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Game Modes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#controls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Controls
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scoring-formula" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scoring Formula
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Scoring Formula">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#example-hand" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Example Hand
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dice-catalog-13-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dice Catalog (13 Types)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hand-combos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hand Combos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#table-charms-shop-upgrades" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Table Charms &amp; Shop Upgrades
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Table Charms &amp; Shop Upgrades">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#shop-upgrades" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shop Upgrades
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#passive-charms-10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Passive Charms (10)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#round-targets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Round Targets
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#project-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Project Structure
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="pips-mult">PIPS &amp; MULT</h1>
+<p>A zero-dependency tabletop multiplier dice game built with vanilla HTML, CSS,
+JavaScript, and the Web Audio API. Roll up to <strong>8 dice</strong> across <strong>13 distinct
+dice types</strong> (<code>d4</code>–<code>d20</code>), lock your favorites between rerolls, and stack
+per-die multipliers with hand combos and passive charms.</p>
+<h2 id="quick-start">Quick Start</h2>
+<p>No build step or package manager required.</p>
+<p><strong>Option 1 — Open directly</strong> Open <code>index.html</code> in any modern browser.</p>
+<p><strong>Option 2 — Serve locally</strong></p>
+<pre><code class="language-bash">python3 -m http.server 8765
+</code></pre>
+<p>Then visit <code>http://localhost:8765</code>.</p>
+<h2 id="game-modes">Game Modes</h2>
+<ul>
+<li><strong>Campaign (6 Rounds + Endless):</strong> Start with 5 mixed dice
+  (<code>2× Ivory Standard</code>, <code>1× Ruby Boost</code>, <code>1× Amethyst D4</code>, <code>1× Brass Twin</code>), 3
+  hands per round, 2 rerolls per hand, and 4 Coins. Beat each round's target to
+  visit the shop, buy new dice, expand your tray up to 8 slots, and collect
+  charms. Clearing Round 6 unlocks <strong>Endless Mode</strong>.</li>
+<li><strong>Sandbox Tray:</strong> Experiment freely with unlimited rerolls and a custom tray
+  builder to mix up to 8 of any of the 13 dice types while tracking your best
+  hand score.</li>
+</ul>
+<h2 id="controls">Controls</h2>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Mouse / UI</th>
+<th>Keyboard</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lock / Unlock a die</td>
+<td>Click any die</td>
+<td><code>1</code>–<code>8</code></td>
+</tr>
+<tr>
+<td>Reroll unlocked dice</td>
+<td><strong>Reroll</strong> button</td>
+<td><code>Space</code></td>
+</tr>
+<tr>
+<td>Score current hand</td>
+<td><strong>Score Hand</strong> button</td>
+<td><code>Enter</code></td>
+</tr>
+<tr>
+<td>Open / close Dice Codex</td>
+<td><strong>Codex</strong> button</td>
+<td><code>C</code></td>
+</tr>
+<tr>
+<td>Close open modal</td>
+<td><code>✕</code> button</td>
+<td><code>Escape</code></td>
+</tr>
+<tr>
+<td>Quick helpers</td>
+<td><strong>Unlock All</strong> / <strong>Hold Best</strong></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Hover any die on the tray (or any active charm badge) to inspect its exact rules
+and live contribution.</p>
+<h2 id="scoring-formula">Scoring Formula</h2>
+<p>Every hand evaluates all dice in your tray using a live two-layer formula:</p>
+<pre><code class="language-text">BASE PIPS = sum( (rolledValue + bonusPips) × dieMult ) + comboBonus + charmBonus
+MULT      = comboMult + parityBonus + charmMults
+SCORE     = round( BASE PIPS × MULT )
+</code></pre>
+<h3 id="example-hand">Example Hand</h3>
+<p>Suppose your tray contains:
+- Ivory <code>4</code> (<code>×1.0</code> = <code>4</code>)
+- Brass Twin <code>4</code> (<code>×2.5</code>, paired! = <code>10</code>)
+- Ruby <code>5</code> (<code>×1.5</code> = <code>7.5</code>)
+- Amethyst D4 <code>4</code> (<code>×3.0</code>, max face! = <code>12</code>)
+- Obsidian <code>6</code> (<code>×3.5</code>, jackpot! = <code>21</code>)</p>
+<ol>
+<li><strong>Dice Base Sum:</strong> <code>4 + 10 + 7.5 + 12 + 21 = 54.5</code></li>
+<li><strong>Combo:</strong> Three of a Kind (<code>4</code>s) → <code>+30</code> base bonus, <code>×2.0</code> mult</li>
+<li><strong>Final Score:</strong> <code>(54.5 + 30) × 2.0 = 169</code></li>
+</ol>
+<h2 id="dice-catalog-13-types">Dice Catalog (13 Types)</h2>
+<table>
+<thead>
+<tr>
+<th>Die</th>
+<th>Shape</th>
+<th>Faces</th>
+<th style="text-align: center;">Tier</th>
+<th style="text-align: center;">Cost</th>
+<th>Multiplier Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ivory Standard</strong></td>
+<td>d6</td>
+<td>1–6</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">3</td>
+<td>Always <code>×1.0</code></td>
+</tr>
+<tr>
+<td><strong>Ruby Boost</strong></td>
+<td>d6</td>
+<td>1–6</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">5</td>
+<td>Always <code>×1.5</code></td>
+</tr>
+<tr>
+<td><strong>Cobalt Even</strong></td>
+<td>d6</td>
+<td>1–6</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">5</td>
+<td>Even (<code>2, 4, 6</code>): <code>×2.0</code> · Odd: <code>×1.0</code></td>
+</tr>
+<tr>
+<td><strong>Brass Twin</strong></td>
+<td>d6</td>
+<td>1–6</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">6</td>
+<td>Paired (or with Opal Wild): <code>×2.5</code> · Solo: <code>×1.5</code></td>
+</tr>
+<tr>
+<td><strong>Amethyst D4</strong></td>
+<td>d4</td>
+<td>1–4</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">5</td>
+<td>Roll <code>4</code>: <code>×3.0</code> · Else: <code>×2.0</code></td>
+</tr>
+<tr>
+<td><strong>Emerald D8</strong></td>
+<td>d8</td>
+<td>1–8</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">7</td>
+<td>Always <code>×1.25</code></td>
+</tr>
+<tr>
+<td><strong>Obsidian Risk</strong></td>
+<td>d6</td>
+<td>1–6</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">7</td>
+<td><code>5–6</code>: <code>×3.5</code> · <code>3–4</code>: <code>×1.0</code> · <code>1–2</code>: <code>×0.5</code></td>
+</tr>
+<tr>
+<td><strong>Gold Crown</strong></td>
+<td>d6</td>
+<td>2–6, ★(8)</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">8</td>
+<td>Always <code>×2.0</code> · Crown (<code>8</code>): <code>+2 Coins</code></td>
+</tr>
+<tr>
+<td><strong>Glacier D10</strong></td>
+<td>d10</td>
+<td>1–10</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">8</td>
+<td><code>7–10</code>: <code>×2.25</code> · <code>1–6</code>: <code>×1.0</code></td>
+</tr>
+<tr>
+<td><strong>Copper Chain</strong></td>
+<td>d6</td>
+<td>1–6</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">7</td>
+<td>Base <code>×1.5</code>, <code>+0.75×</code> per distinct straight neighbor (<code>±1</code>)</td>
+</tr>
+<tr>
+<td><strong>Opal Wild</strong></td>
+<td>d6</td>
+<td>1–6</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">9</td>
+<td>Always <code>×1.5</code> · Wild for sets &amp; straights</td>
+</tr>
+<tr>
+<td><strong>Starlight D12</strong></td>
+<td>d12</td>
+<td>1–12</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">10</td>
+<td>Always <code>×1.75</code></td>
+</tr>
+<tr>
+<td><strong>Solar D20</strong></td>
+<td>d20</td>
+<td>1–20</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">12</td>
+<td><code>20</code>: <code>×4.0</code> CRIT · <code>15–19</code>: <code>×2.0</code> · Else: <code>×1.0</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="hand-combos">Hand Combos</h2>
+<table>
+<thead>
+<tr>
+<th>Combo</th>
+<th>Requirement</th>
+<th style="text-align: center;">Base Bonus</th>
+<th style="text-align: center;">Mult</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>High Roll</td>
+<td>Default hand</td>
+<td style="text-align: center;"><code>+0</code></td>
+<td style="text-align: center;"><code>×1.0</code></td>
+</tr>
+<tr>
+<td>Pair</td>
+<td>2 matching dice</td>
+<td style="text-align: center;"><code>+10</code></td>
+<td style="text-align: center;"><code>×1.25</code></td>
+</tr>
+<tr>
+<td>Two Pair</td>
+<td>Two distinct pairs</td>
+<td style="text-align: center;"><code>+20</code></td>
+<td style="text-align: center;"><code>×1.5</code></td>
+</tr>
+<tr>
+<td>Three of a Kind</td>
+<td>3 matching dice</td>
+<td style="text-align: center;"><code>+30</code></td>
+<td style="text-align: center;"><code>×2.0</code></td>
+</tr>
+<tr>
+<td>Small Straight</td>
+<td>4 consecutive numbers</td>
+<td style="text-align: center;"><code>+35</code></td>
+<td style="text-align: center;"><code>×2.25</code></td>
+</tr>
+<tr>
+<td>Full House</td>
+<td>3 matching + 2 matching</td>
+<td style="text-align: center;"><code>+45</code></td>
+<td style="text-align: center;"><code>×2.75</code></td>
+</tr>
+<tr>
+<td>Four of a Kind</td>
+<td>4 matching dice</td>
+<td style="text-align: center;"><code>+60</code></td>
+<td style="text-align: center;"><code>×3.25</code></td>
+</tr>
+<tr>
+<td>Large Straight</td>
+<td>5 consecutive numbers</td>
+<td style="text-align: center;"><code>+75</code></td>
+<td style="text-align: center;"><code>×3.75</code></td>
+</tr>
+<tr>
+<td>Mega Straight</td>
+<td>6+ consecutive numbers</td>
+<td style="text-align: center;"><code>+110</code></td>
+<td style="text-align: center;"><code>×4.5</code></td>
+</tr>
+<tr>
+<td>Five+ of a Kind</td>
+<td>5+ matching dice</td>
+<td style="text-align: center;"><code>+120</code></td>
+<td style="text-align: center;"><code>×5.0</code></td>
+</tr>
+<tr>
+<td><strong>All Odd / All Even</strong></td>
+<td>Stacks when 4+ non-wild dice share parity</td>
+<td style="text-align: center;"><code>+0</code></td>
+<td style="text-align: center;"><code>+0.5×</code></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Opal Wild</strong> dice count as any number to complete sets, Full Houses, and
+straights.</p>
+</blockquote>
+<h2 id="table-charms-shop-upgrades">Table Charms &amp; Shop Upgrades</h2>
+<p>Between rounds you earn <code>5 + round</code> base Coins, <code>+2</code> per unused hand, plus any
+bonus from <strong>Mint Press</strong> or <strong>Gold Crown</strong> rolls.</p>
+<h3 id="shop-upgrades">Shop Upgrades</h3>
+<ul>
+<li><strong>Extra Die Slot</strong> (<code>7</code> / <code>10</code> / <code>13</code> Coins): Expands your tray from 5 up to 8
+  dice (includes a bonus Ivory die).</li>
+<li><strong>Polish Kit</strong> (<code>5</code> Coins): Permanently adds <code>+0.5×</code> multiplier to a chosen
+  die.</li>
+<li><strong>Weighted Pips</strong> (<code>5</code> Coins): Permanently adds <code>+2</code> flat value to every roll
+  of a chosen die.</li>
+<li><strong>Restock Shop</strong> (<code>2</code> Coins): Refreshes dice and charm offerings.</li>
+</ul>
+<h3 id="passive-charms-10">Passive Charms (10)</h3>
+<table>
+<thead>
+<tr>
+<th>Charm</th>
+<th style="text-align: center;">Cost</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lucky Felt</td>
+<td style="text-align: center;">6</td>
+<td><code>+0.35×</code> global multiplier on every hand</td>
+</tr>
+<tr>
+<td>Oddity Lens</td>
+<td style="text-align: center;">7</td>
+<td><code>+0.75×</code> multiplier when 3+ dice roll odd numbers</td>
+</tr>
+<tr>
+<td>High Roller</td>
+<td style="text-align: center;">7</td>
+<td><code>+0.5×</code> multiplier whenever any die rolls <code>6+</code></td>
+</tr>
+<tr>
+<td>Pair Magnet</td>
+<td style="text-align: center;">8</td>
+<td><code>+0.6×</code> multiplier on Pairs, Two Pair, &amp; Full House</td>
+</tr>
+<tr>
+<td>Chain Link</td>
+<td style="text-align: center;">8</td>
+<td><code>+1.0×</code> multiplier on any Straight</td>
+</tr>
+<tr>
+<td>Crit Crown</td>
+<td style="text-align: center;">9</td>
+<td><code>+0.5×</code> multiplier for each die landing on its highest face</td>
+</tr>
+<tr>
+<td>Loaded Bag</td>
+<td style="text-align: center;">7</td>
+<td><code>+4</code> bonus base pips per die in your tray</td>
+</tr>
+<tr>
+<td>Second Wind</td>
+<td style="text-align: center;">8</td>
+<td><code>+1</code> extra Reroll every hand</td>
+</tr>
+<tr>
+<td>Spare Hand</td>
+<td style="text-align: center;">10</td>
+<td><code>+1</code> extra Hand every round</td>
+</tr>
+<tr>
+<td>Mint Press</td>
+<td style="text-align: center;">6</td>
+<td><code>+3</code> bonus Coins every round cleared</td>
+</tr>
+</tbody>
+</table>
+<h2 id="round-targets">Round Targets</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Round</th>
+<th style="text-align: center;">Target</th>
+<th style="text-align: center;">Hands (base)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"><code>150</code></td>
+<td style="text-align: center;">3</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;"><code>320</code></td>
+<td style="text-align: center;">3</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;"><code>620</code></td>
+<td style="text-align: center;">3</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;"><code>1,100</code></td>
+<td style="text-align: center;">4</td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;"><code>1,850</code></td>
+<td style="text-align: center;">4</td>
+</tr>
+<tr>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;"><code>3,000</code></td>
+<td style="text-align: center;">4</td>
+</tr>
+<tr>
+<td style="text-align: center;">7+ (Endless)</td>
+<td style="text-align: center;">Previous × <code>1.55</code> (rounded to nearest <code>50</code>)</td>
+<td style="text-align: center;">4</td>
+</tr>
+</tbody>
+</table>
+<h2 id="project-structure">Project Structure</h2>
+<pre><code class="language-text">pips-and-mult/
+├── index.html      # Layout, HUD, live formula stage, and modals
+├── styles.css      # Tabletop styling, polyhedral dice shapes, and animations
+├── dice-data.js    # 13 dice types, 10 charms, combo evaluator, and scoring math
+├── audio.js        # Procedural Web Audio API sound synthesizer
+├── game.js         # Game loop, scoring cascade, shop, codex, and sandbox mode
+└── README.md
+</code></pre>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": ".", "features": [], "search": "assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
